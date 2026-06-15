@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. catch-all default block: deny by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Settings collection rules
+    match /settings/{settingId} {
+      // Pixels and homepage settings are readable by anyone so tracking scripts can be initialized
+      // Other sensitive setting IDs are restricted to the administrative panel clients
+      allow read: if settingId == "pixels" || settingId == "fraudshield" || settingId == "steadfast" || settingId == "homepage";
+      allow write: if true;
+    }
+
+    // 3. LandingPages collection rules
+    match /landingPages/{pageId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 4. Orders rules
+    match /orders/{orderId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Setting": {
+      "title": "Setting",
+      "description": "Database-wide system configuration for Steadfast courier, FraudShield API, pixel tags, and global shipping policies.",
+      "type": "object",
+      "properties": {
+        "apiKey": { "type": "string", "description": "API Key credential for the service" },
+        "secretKey": { "type": "string", "description": "Secret Key credential for the service" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "Fully customizable landing page configurations containing section headings, copy, image references, keywords, features, and pricing structures.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the landing page route" },
+        "title": { "type": "string" },
+        "keywords": { "type": "string" },
+        "price": { "type": "number" },
+        "deliveryFree": { "type": "boolean" },
+        "shippingCharge": { "type": "number" },
+        "heading": { "type": "string" },
+        "description": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "sections": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "videoUrl1": { "type": "string" },
+        "videoUrl2": { "type": "string" },
+        "videoTitle1": { "type": "string" },
+        "videoTitle2": { "type": "string" },
+        "siteTitle": { "type": "string" },
+        "siteLogo": { "type": "string" },
+        "faviconUrl": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A purchase record that represents a successful, pending, or incomplete customer order with contact information, item metadata, and courier consignment details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "recipient_name": { "type": "string" },
+        "recipient_phone": { "type": "string" },
+        "recipient_address": { "type": "string" },
+        "cod_amount": { "type": "number" },
+        "quantity": { "type": "number" },
+        "product_id": { "type": "string" },
+        "product_title": { "type": "string" },
+        "status": { "type": "string", "enum": ["success", "incomplete", "booked"] },
+        "consignment_id": { "type": "string" },
+        "tracking_code": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Contains credentials for integration API providers (Steadfast/FraudShield) or web-traffic pixels."
+    },
+    "/landingPages/{pageId}": {
+      "schema": "LandingPage",
+      "description": "Landing page layouts, customizable text elements, and prices, editable from `/admin` and rendered on direct landing-page URLs like `/painsolution`."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "All submitted ecommerce orders tracked in the system. Orders are saved dynamically as 'incomplete' while typing and upgraded to 'success' upon checkout click."
+    }
+  }
+}

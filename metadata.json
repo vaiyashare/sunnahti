@@ -1,0 +1,6 @@
+{
+  "name": "Natural Pain Solution",
+  "description": "Premium herbal products and customizable landing pages e-commerce solution with a powerful admin panel, Steadfast Courier, and FraudShield detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
